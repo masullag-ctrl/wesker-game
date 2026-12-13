@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.T.A.R.S. Blush Simulator — Wesker & Rebecca</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <header class="topbar">
+      <div class="title">
+        <span>S.T.A.R.S. BLUSH SIMULATOR</span>
+        <span class="badge">WESKER & REBECCA</span>
+      </div>
+      <div class="controls-inline">
+        <button class="act-btn primary" id="btnFullscreen">⛶ Полный экран (Enter)</button>
+        <button class="act-btn" id="btnFinaleNow">⚡ Финал (F)</button>
+        <button class="act-btn" id="btnGlassesToggle">🕶️ Очки (G)</button>
+        <button class="act-btn" id="btnReset">↺ Сброс</button>
+      </div>
+    </header>
+
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Поцелуев Вескера</div>
+        <div class="stat-val" id="weskerKisses">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Поцелуев Ребекки</div>
+        <div class="stat-val" id="rebeccaKisses">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Таймер (7 минут)</div>
+        <div class="stat-val" id="timerDisplay">07:00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Награды</div>
+        <div class="stat-val" id="achCount">0 / 12</div>
+      </div>
+    </section>
+
+    <section class="blush-wrap">
+      <div class="blush-head">
+        <span>Шкала смущения Вескера</span>
+        <span id="blushPercent">0%</span>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" id="blushBar"></div>
+      </div>
+    </section>
+
+    <main class="stage-shell" id="stageShell">
+      <svg class="stage-bg-svg" id="stageBgSvg" viewBox="0 0 1100 460" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="steam-layer" id="steamLayer"></div>
+      <div class="fx-layer" id="fxLayer"></div>
+
+      <div class="characters-stage">
+        <div class="char-unit wesker-unit" id="weskerUnit">
+          <div class="marks-layer" id="weskerMarks"></div>
+          <svg id="weskerSvg" viewBox="0 0 270 430"></svg>
+          <div class="char-tag">Альберт Вескер</div>
+        </div>
+
+        <div class="char-unit rebecca-unit" id="rebeccaUnit">
+          <div class="marks-layer" id="rebeccaMarks"></div>
+          <svg id="rebeccaSvg" viewBox="0 0 220 380"></svg>
+          <div class="char-tag">Ребекка Чемберс</div>
+        </div>
+      </div>
+    </main>
+
+    <section class="dialogue-box">
+      <div class="speaker" id="speakerName">Альберт Вескер</div>
+      <div class="line" id="dialogueLine">Семь минут. Семь минут — это всё, что я могу уделить на игру с тобой.</div>
+    </section>
+
+    <nav class="tabs" id="tabsBar">
+      <button class="tab-btn active" data-tab="wesker">1. Действия Вескер</button>
+      <button class="tab-btn" data-tab="rebecca">2. Действия Ребекка</button>
+      <button class="tab-btn" data-tab="gifts">3. Подарки и пасхалка</button>
+      <button class="tab-btn" data-tab="interrogation">4. Допрос и взгляд</button>
+      <button class="tab-btn" data-tab="outfits">5. Образы и финал</button>
+      <button class="tab-btn" data-tab="settings">6. Голос и звук</button>
+    </nav>
+
+    <section class="drawer" id="drawerContent"></section>
+
+    <footer class="bottom-bar">
+      <div class="final-banner" id="finalBanner">
+        <div>
+          <strong>🔥 ФИНАЛЬНАЯ СЦЕНА (100%):</strong> Ребекка проводит приём в прыжке, а Вескер падает от избытка чувств!
+        </div>
+        <div class="controls-inline">
+          <button class="act-btn primary" id="btnReplayFinale">↻ Повтор</button>
+          <button class="act-btn" id="btnSlowMo">🐢 Замедление: ВЫКЛ</button>
+          <button class="act-btn" id="btnPhotoPause">⏸ Пауза кадра (Space)</button>
+        </div>
+      </div>
+
+      <div class="ach-header">
+        <strong>Достижения и трофеи</strong>
+        <span>Клавиши: 1–6 вкладки • F финал • G очки • Space пауза • Enter полный экран</span>
+      </div>
+      <div class="ach-list" id="achList"></div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
