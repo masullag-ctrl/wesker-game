@@ -48,7 +48,6 @@ const REBECCA_ZONES = [
   { name: "плечо", x: 60, y: 29 }
 ];
 
-
 const GIFTS = [
   { id: "wine", label: "🍷 Бокал вина", gain: 12, line: "Красное вино перед докладом об Уроборосе... весьма недурно." },
   { id: "teddy", label: "🧸 Плюшевый мишка", gain: 14, line: "Плюшевый мишка? Даже в особняке Спенсера не было столь абсурдной улики." },
@@ -173,8 +172,8 @@ function addMark(target, zoneObj) {
   state.marks[target].push({
     symbol,
     color: state.lipColor,
-    x: zoneObj.x + (Math.random() * 5 - 2.5),
-    y: zoneObj.y + (Math.random() * 5 - 2.5)
+    x: zoneObj.x + (Math.random() * 3 - 1.5),
+    y: zoneObj.y + (Math.random() * 3 - 1.5)
   });
   if (state.marks[target].length > 16) state.marks[target].shift();
 }
@@ -244,19 +243,19 @@ function drawWesker() {
       style="filter: ${blushTint} ${isTactical ? 'contrast(1.12) brightness(0.9)' : 'none'}; transition: filter 0.3s;" />
 
     ${!state.glassesOn || state.blush >= 60 ? `
-      <circle cx="118" cy="78" r="7" fill="#ef4444" opacity="0.82"/>
-      <circle cx="152" cy="78" r="7" fill="#ef4444" opacity="0.82"/>
-      <circle cx="118" cy="78" r="2.5" fill="#ffffff"/>
-      <circle cx="152" cy="78" r="2.5" fill="#ffffff"/>
+      <circle cx="128" cy="48" r="5" fill="#ef4444" opacity="0.88"/>
+      <circle cx="142" cy="48" r="5" fill="#ef4444" opacity="0.88"/>
+      <circle cx="128" cy="48" r="2" fill="#ffffff"/>
+      <circle cx="142" cy="48" r="2" fill="#ffffff"/>
     ` : ''}
 
     ${state.blush >= 25 ? `
-      <ellipse cx="110" cy="95" rx="14" ry="7" fill="#f43f5e" opacity="${Math.min(0.65, state.blush / 130)}"/>
-      <ellipse cx="160" cy="95" rx="14" ry="7" fill="#f43f5e" opacity="${Math.min(0.65, state.blush / 130)}"/>
+      <ellipse cx="125" cy="58" rx="9" ry="5" fill="#f43f5e" opacity="${Math.min(0.65, state.blush / 130)}"/>
+      <ellipse cx="145" cy="58" rx="9" ry="5" fill="#f43f5e" opacity="${Math.min(0.65, state.blush / 130)}"/>
     ` : ''}
 
     ${showBoxers ? `
-      <g transform="translate(82, 275)">
+      <g transform="translate(82, 225)">
         <rect x="0" y="0" width="106" height="44" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5"/>
         <text x="53" y="16" text-anchor="middle" font-size="11">${printIcon} ${printIcon} ${printIcon}</text>
         <rect x="8" y="20" width="90" height="18" rx="6" fill="#e11d48"/>
@@ -278,13 +277,13 @@ function drawRebecca() {
       style="filter: ${blushTint} ${isSport ? 'hue-rotate(-25deg) saturate(1.3)' : 'none'}; transition: filter 0.3s;" />
 
     ${state.rebeccaKisses > 0 ? `
-      <ellipse cx="90" cy="88" rx="11" ry="6" fill="#fb7185" opacity="0.65"/>
-      <ellipse cx="130" cy="88" rx="11" ry="6" fill="#fb7185" opacity="0.65"/>
+      <ellipse cx="99" cy="70" rx="8" ry="4.5" fill="#fb7185" opacity="0.68"/>
+      <ellipse cx="121" cy="70" rx="8" ry="4.5" fill="#fb7185" opacity="0.68"/>
     ` : ''}
 
     ${isSport ? `
-      <rect x="78" y="165" width="64" height="22" rx="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
-      <text x="110" y="180" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">🏀 #12</text>
+      <rect x="78" y="140" width="64" height="22" rx="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="110" y="155" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">🏀 #12</text>
     ` : ''}
   `;
 }
